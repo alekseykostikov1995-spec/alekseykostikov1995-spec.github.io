@@ -47,7 +47,7 @@
     else { a.busy = true; say(T.stuck); play('bump'); run1(a, n * U + 12, 320, (k) => Math.sin(k * Math.PI), () => { draw(a, 0); a.busy = false; }); } };
   const board = (i) => { wave = i; const L = WAVES[i]; cols = L.w; rows = L.h; svg.replaceChildren(); svg.setAttribute('viewBox', `-14 -14 ${cols * U + 28} ${rows * U + 28}`); svg.setAttribute('aria-label', T.board);
     el('rect', { x: -12, y: -12, width: cols * U + 24, height: rows * U + 24, rx: 24, class: 'plate' }, svg);
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) el('circle', { cx: (x + 0.5) * U, cy: (y + 0.5) * U, r: 2.5, fill: '#565c9c' }, svg);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) el('circle', { cx: (x + 0.5) * U, cy: (y + 0.5) * U, r: 2.5, fill: 'rgba(255,255,255,.45)' }, svg);
     left = L.a.map((o) => { const a = { ...o }, [m, dk, lt] = COL[o.c], q = o.p.map(([x, y]) => [(x + 0.5) * U, (y + 0.5) * U]), e = q[q.length - 1], [dx, dy] = D[o.d];
       a.len = (q.length - 1) * U + 4; a.line = [...q, [e[0] + dx * U * 40, e[1] + dy * U * 40]]; a.ang = { R: 0, D: 90, L: 180, U: 270 }[o.d]; a.g = el('g', { role: 'button', tabindex: 0, 'aria-label': T.dir[o.d] }, svg);
       const S = (c, w, y, op = 1) => el('path', { fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: `translate(0 ${y})`, opacity: op }, a.g);
