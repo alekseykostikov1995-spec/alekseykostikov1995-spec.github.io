@@ -22,7 +22,7 @@
   const LEVEL = [{"d":"D","c":"r","p":[[6,1],[6,0],[5,0],[5,1]]},{"d":"D","c":"b","p":[[4,3],[5,3],[5,4],[5,5]]},{"d":"D","c":"g","p":[[3,2],[4,2],[5,2],[6,2],[6,3]]},{"d":"U","c":"y","p":[[1,6],[1,7],[0,7],[0,6],[0,5]]},{"d":"D","c":"r","p":[[3,4],[3,5],[3,6]]},{"d":"U","c":"b","p":[[2,7],[2,6],[2,5],[1,5],[1,4],[1,3]]},{"d":"U","c":"g","p":[[2,4],[2,3],[2,2]]},{"d":"L","c":"y","p":[[4,0],[4,1],[3,1]]},{"d":"L","c":"r","p":[[2,1],[1,1]]},{"d":"U","c":"b","p":[[0,4],[0,3],[0,2],[0,1],[0,0]]},{"d":"R","c":"g","p":[[3,7],[4,7]]},{"d":"D","c":"y","p":[[4,5],[4,6],[5,6],[5,7]]},{"d":"D","c":"r","p":[[6,4],[6,5],[6,6]]}];
   const COL = { r: ['#E5383B', '#8E1620', '#FF9A8F'], b: ['#2F8BEF', '#124A96', '#9FD2FF'], g: ['#2FA84F', '#12592A', '#A3EBA8'], y: ['#F5AE2B', '#97590A', '#FFE59A'] };
   const D = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] }, OUT = '#24170F';
-  const root = document.querySelector('.try'), svg = root.querySelector('svg'), msg = root.querySelector('.msg'), again = root.querySelector('button'), T = root.dataset;
+  const root = document.querySelector('.try'), svg = root.querySelector('svg'), msg = root.querySelector('.msg'), again = root.querySelector('.under button'), board = root.querySelector('.board'), T = root.dataset;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const px = ([x, y]) => [(x + 0.5) * U, (y + 0.5) * U];
@@ -43,12 +43,12 @@
   const tap = (a) => {
     if (a.busy) return; const n = clear(a);
     if (n < 0) { a.busy = true; left = left.filter((b) => b !== a); a.g.removeAttribute('role'); a.g.setAttribute('tabindex', '-1'); a.g.style.pointerEvents = 'none';
-      say(left.length ? count() : T.win); if (!left.length) { again.hidden = false; }
+      say(left.length ? count() : T.win); if (!left.length) { again.textContent = T.repair; again.hidden = false; setTimeout(() => { if (!left.length) board.classList.add('won'); }, calm ? 0 : 750); }
       run(a, a.len + U * (W + H), 900, (k) => k * k, () => a.g.remove());
     } else { a.busy = true; say(T.stuck); run(a, n * U + 12, 340, (k) => Math.sin(k * Math.PI), () => { draw(a, 0); a.busy = false; }); }
   };
   const start = () => {
-    svg.replaceChildren(); again.hidden = true;
+    board.classList.remove('won', 'fixed'); svg.replaceChildren(); again.hidden = true;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) el('circle', { cx: (x + 0.5) * U, cy: (y + 0.5) * U, r: 2.5, fill: '#3b4078' }, svg);
     left = LEVEL.map((o) => {
       const a = { ...o }, [m, dk, lt] = COL[o.c], q = o.p.map(px), e = q[q.length - 1], [dx, dy] = D[o.d];
@@ -64,6 +64,7 @@
     });
     say(count());
   };
-  again.addEventListener('click', start); start();
+  // прошёл уровень → три звезды → починил фонтан → можно сыграть ещё раз
+  again.addEventListener('click', () => { if (board.classList.contains('fixed')) return start(); board.classList.add('won', 'fixed'); say(T.done); again.textContent = T.again; }); start();
   if (new URLSearchParams(location.search).has('test')) window.__try = { left: () => left.length, step: () => { const a = left.find((b) => !b.busy && clear(b) < 0); if (a) tap(a); return !!a; }, free: () => left.filter((b) => clear(b) < 0).length, tap: (i) => tap(left[i]) };
 })();
