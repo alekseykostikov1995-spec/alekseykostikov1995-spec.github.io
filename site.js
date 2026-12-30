@@ -68,6 +68,9 @@
   // у мельницы: руины и «такой она станет» сменяют друг друга вместе с подписью
   setInterval(() => { if (!done || document.hidden) return; const d = hero.classList.toggle('dream'); say(d ? T.dream : T.mill); }, 4200);
   skip.addEventListener('click', () => { if (busy) return; if (done) { done = false; hero.classList.remove('end', 'dream'); stage(0); pips.forEach((p) => p.classList.remove('on')); look(0, false); skip.textContent = T.show; return board(0); } skip.hidden = true; busy = true; svg.classList.add('gone'); left = []; win(true); });
+  // меню языков закрывается нажатием мимо и клавишей Esc
+  const menu = $('.langs'); addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
   board(0);
   if (new URLSearchParams(location.search).has('test')) window.__try = { left: () => left.length, wave: () => wave, busy: () => busy, done: () => done, tap: (i) => tap(left[i]), step: () => { const a = left.find((b) => !b.busy && block(b) < 0); if (a) tap(a); return !!a; } };
 })();
