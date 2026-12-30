@@ -20,11 +20,11 @@
   addEventListener('resize', () => { world.style.transition = 'none'; look(); requestAnimationFrame(() => requestAnimationFrame(() => { world.style.transition = ''; })); });
   world.style.transition = 'none'; look(0); requestAnimationFrame(() => requestAnimationFrame(() => { world.style.transition = ''; }));
   // --- картинки следующих шагов грузим, когда первый экран уже виден
-  let loaded; const load = () => (loaded ||= Promise.all([...hero.querySelectorAll('[data-src]')].map((e) => { const s = e.dataset.src; if (e.tagName === 'IMG') { e.src = s; return e.decode().catch(() => {}); } const i = new Image(); i.src = s; e.style.backgroundImage = `url(${s})`; return i.decode().catch(() => {}); })));
+  let loaded; const load = () => (loaded ||= Promise.all([...hero.querySelectorAll('[data-src]')].map((e) => { const s = e.dataset.src; if (e.tagName === 'IMG') { e.src = s; return e.decode().catch(() => { e.src = s.replace('.avif', '.webp'); return e.decode().catch(() => {}); }); } const i = new Image(); i.src = s; e.style.backgroundImage = `url(${s})`; return i.decode().catch(() => {}); })));
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
-  // --- вода: лист 5×8 кадров
+  // --- вода: лист 4×6 кадров
   const waters = [...hero.querySelectorAll('.water')]; let run = false, fr = 0;
-  setInterval(() => { if (calm && fr) return; if (!run || document.hidden) return; fr = (fr + 1) % 40; for (const e of waters) e.style.backgroundPosition = `${((fr % 5) / 4) * 100}% ${(Math.floor(fr / 5) / 7) * 100}%`; }, 110);
+  setInterval(() => { if (calm && fr) return; if (!run || document.hidden) return; fr = (fr + 1) % 24; for (const e of waters) e.style.backgroundPosition = `${((fr % 4) / 3) * 100}% ${(Math.floor(fr / 4) / 5) * 100}%`; }, 110);
   new IntersectionObserver(([e]) => { run = e.isIntersecting; }).observe(hero);
   // --- звук только по кнопке
   const sbtn = $('.snd'); let on = false; const au = {};
