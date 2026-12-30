@@ -63,7 +63,7 @@
     stage(i + 1); play('build'); say(T.done[i]); };
   const win = async (auto) => { busy = true; clearTimeout(hint); await wait(auto ? 0 : 420); svg.classList.add('gone'); await load(); look(wave, true); await reveal(wave); await wait(auto ? 1700 : 2100);
     if (wave < 2) { look(wave + 1, !!auto); if (auto) { wave++; await wait(900); return win(true); } await wait(500); busy = false; return board(wave + 1); }
-    look(3, true); stage(4); say(T.eve); play('complete'); await wait(4600); hero.classList.add('end'); say(T.mill); skip.textContent = T.again; skip.hidden = false; busy = false; done = true; };
+    look(3, true); stage(4); say(T.eve); play('complete'); await wait(6200); hero.classList.add('end'); say(T.mill); skip.textContent = T.again; skip.hidden = false; busy = false; done = true; };
   let done = false;
   // у мельницы: руины и «такой она станет» сменяют друг друга вместе с подписью
   setInterval(() => { if (!done || document.hidden) return; const d = hero.classList.toggle('dream'); say(d ? T.dream : T.mill); }, 4200);
